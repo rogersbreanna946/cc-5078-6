@@ -23,3 +23,12 @@ __pycache__/
 *.log
 .env
 .env.*
+
+# local headless-browser sysroot (scripts/setup-browser-libs.sh)
+.browser-libs/
+.apt/
+
+# Playwright output
+test-results/
+playwright-report/
+blob-report/
