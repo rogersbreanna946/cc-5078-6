@@ -16,6 +16,12 @@ tests/         vitest unit + numerical-contract tests against synthetic fields.
 e2e/           Playwright: real WebGL render, pixel checks, interaction checks.
 ```
 
+`src/kernel/acceptance/` contains the numerical acceptance harness: an
+independently derived reference layer, paired-missingness generators, sharp
+bounds verified by exhaustive enumeration, an adversarial subset search and
+uncertainty metrics with fault injection. Its graphical workflow and the
+auxiliary CLI are documented in [ACCEPTANCE.md](ACCEPTANCE.md).
+
 The kernel is the single source of truth. The UI never derives a probability from
 a rendered image; it asks the kernel for numbers, then maps them.
 

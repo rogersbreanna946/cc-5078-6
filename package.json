@@ -10,6 +10,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "validate": "tsx scripts/validate.ts",
+    "acceptance": "tsx scripts/acceptance-cli.ts accept",
+    "acceptance:adversarial": "tsx scripts/acceptance-cli.ts adversarial",
+    "acceptance:metrics": "tsx scripts/acceptance-cli.ts metrics",
     "e2e": "playwright test"
   },
   "dependencies": {

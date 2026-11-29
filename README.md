@@ -91,9 +91,28 @@ npm run preview   # serves dist/ at http://localhost:4173/
 ## Tests and validation
 
 ```bash
-npm test          # 47 unit tests: statistics, quantile/weights, isosurface, probe, import
+npm test          # 85 unit/numerical-contract tests, incl. the acceptance suite
 npm run validate  # 7 checks: numbers, threshold surface, connectivity, rendered pixels
-npm run e2e       # 17 Playwright tests against the running app
+npm run e2e       # 22 Playwright tests against the running app
+```
+
+### Numerical acceptance suite
+
+`src/kernel/acceptance/` holds an acceptance harness whose expected values are
+independently re-derived from the raw member values (it never asks the
+production kernel for the answers). It generates groups with known quantiles and
+exceedance probabilities, pairs random with high-value-only missingness at
+identical missing counts, verifies sharp bounds by pointwise exhaustive
+enumeration, searches for a missing-member subset that would misclassify the
+confidence band, and measures quantile bias and probability calibration error
+against controlled faults. See **[docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)** for
+the graphical workflow — the suite is exercised from the viewport's *Import
+JSON* control and the statistic/coverage panels; the CLI only assists CI:
+
+```bash
+npm run acceptance             # point-value, sharp-bound and cardinality checks
+npm run acceptance:metrics     # quantile bias / probability calibration error
+npm run acceptance:adversarial # writes a GUI-reopenable *.ensemble.json finding
 ```
 
 `npm run validate` runs the whole chain against the synthetic step field with a
@@ -122,11 +141,12 @@ This downloads the needed Debian packages and extracts them locally (no root).
 
 ```
 src/kernel/   pure TypeScript, no DOM: types, stats, synthetic data, isosurface,
-              colormap/opacity, probe, import
+              colormap/opacity, probe, import, acceptance/ (see docs/ACCEPTANCE.md)
 src/ui/       Three.js viewport, orchestrating kernel, controls, panels
 tests/        vitest unit + numerical-contract tests
-e2e/          Playwright rendering + interaction tests
-scripts/      validate.ts (end-to-end numerical/pixel check), browser setup
+e2e/          Playwright rendering + interaction tests (+ acceptance-fixtures.ts)
+scripts/      validate.ts (end-to-end numerical/pixel check), acceptance-cli.ts,
+              browser setup
 ```
 
 The UI is driven entirely by `EnsembleFieldKernel` (`src/ui/app.ts`). Every

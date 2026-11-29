@@ -26,6 +26,7 @@ __pycache__/
 
 # local headless-browser sysroot (scripts/setup-browser-libs.sh)
 .browser-libs/
+.browser-libs-debs/
 .apt/
 
 # Playwright output
